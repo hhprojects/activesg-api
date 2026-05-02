@@ -21,7 +21,7 @@ def get_gym_capacity():
         gymFacilities = result["result"]["data"]["json"]["gymFacilities"]
         
         for gym in gymFacilities:
-            gym_capacity[gym["name"]] = gym["capacityInfo"]
+            gym_capacity[gym["name"]] = gym["capacityPercentage"]
         return jsonify(gym_capacity)
     else:
         return jsonify({"error": f"Failed with status code {response.status_code}"}), 500
